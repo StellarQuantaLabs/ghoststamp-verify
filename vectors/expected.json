@@ -1,0 +1,76 @@
+{
+ "_note": "Recorded gate outcomes for the shipped receipts. selftest.py checks against these rather than against whatever the code produces today.",
+ "_round": "round-1790222812759-72b54736",
+ "VECTOR_A.txt": {
+  "gates": {
+   "gate1_object_digest": "pass",
+   "gate2_merkle_inclusion": "pass",
+   "gate3_frame_composition": "pass",
+   "gate4_authority_signature": "pass"
+  },
+  "verdict": "verified",
+  "leaf_index": 5,
+  "tree_size": 6,
+  "proof_steps": 2
+ },
+ "VECTOR_B.txt": {
+  "gates": {
+   "gate1_object_digest": "pass",
+   "gate2_merkle_inclusion": "pass",
+   "gate3_frame_composition": "pass",
+   "gate4_authority_signature": "pass"
+  },
+  "verdict": "verified",
+  "leaf_index": 4,
+  "tree_size": 6,
+  "proof_steps": 2
+ },
+ "VECTOR_C.txt": {
+  "gates": {
+   "gate1_object_digest": "pass",
+   "gate2_merkle_inclusion": "pass",
+   "gate3_frame_composition": "pass",
+   "gate4_authority_signature": "pass"
+  },
+  "verdict": "verified",
+  "leaf_index": 3,
+  "tree_size": 6,
+  "proof_steps": 3
+ },
+ "VECTOR_D.txt": {
+  "gates": {
+   "gate1_object_digest": "pass",
+   "gate2_merkle_inclusion": "pass",
+   "gate3_frame_composition": "pass",
+   "gate4_authority_signature": "pass"
+  },
+  "verdict": "verified",
+  "leaf_index": 0,
+  "tree_size": 6,
+  "proof_steps": 3
+ },
+ "VECTOR_E.txt": {
+  "gates": {
+   "gate1_object_digest": "pass",
+   "gate2_merkle_inclusion": "pass",
+   "gate3_frame_composition": "pass",
+   "gate4_authority_signature": "pass"
+  },
+  "verdict": "verified",
+  "leaf_index": 1,
+  "tree_size": 6,
+  "proof_steps": 3
+ },
+ "VECTOR_F.txt": {
+  "gates": {
+   "gate1_object_digest": "pass",
+   "gate2_merkle_inclusion": "pass",
+   "gate3_frame_composition": "pass",
+   "gate4_authority_signature": "pass"
+  },
+  "verdict": "verified",
+  "leaf_index": 2,
+  "tree_size": 6,
+  "proof_steps": 3
+ }
+}

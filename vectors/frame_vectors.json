@@ -1,0 +1,19 @@
+{
+ "note": "Synthetic frame. Publishes no operational record. Exercises the JSON.stringify preimage rule and the three ways a correct-looking frame produces a wrong hash.",
+ "alg": "SHA-512",
+ "frame": {
+  "height": 61,
+  "prevHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "roundId": "round-1700000000000-abcdef01",
+  "merkleRoot": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "leafCount": 4,
+  "timestamp": "2026-05-01T00:00:00.000Z"
+ },
+ "hash": "36f10fd3a6ec45fd29a9b967d234c6e643eccf7127467545d5b2c3e84c04a89777bf5af7856d75833323f35f88399eca6f00d1597f6a48f00268ef0c548ecd46",
+ "wrong": {
+  "timestamp_as_unix_seconds": "238e4fae7e41bda385cbc9e18037c6c9055655a6f839bbf817ad288e159b3e944ff2f4e38eccf0dd69099e8101226524b6f84a56ad631ffd8ec885c5ac609380",
+  "leafCount_as_string": "c825e2edb01c1993579b5fa02fb2c2de5e3994c62db41220698ddbe791d645a7bdb5bb42e7dfca21a06a6449f5a7ad24491531c0cca218a612d68b1c9b46a7a7",
+  "keys_reordered": "3678d1ca79ad1f1f10fbe9868e168509b5f94a87c3310ed46e9c8fed5e2835f7fa5bb66fc1e33e991906e8aec583a80e6cd19f93bb1e36bead486b241717b63e"
+ },
+ "preimage_bytes": 393
+}

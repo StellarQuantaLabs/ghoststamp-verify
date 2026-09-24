@@ -1,0 +1,14 @@
+Ghoststamp verifier test vector D
+Stellar Quanta Labs
+
+This file exists to be verified. It carries no other meaning.
+
+Its SHA-512 digest is one leaf of a single attestation round on the
+Ghoststamp local ledger. The sidecar published beside it records that
+round's Merkle inclusion proof, the six fields of the frame the round
+landed in, and the authority signature over that frame.
+
+Change one byte of this file and gate 1 will say so.
+
+vector: D
+set: GS-VEC-2026-09

@@ -1,0 +1,41 @@
+{
+ "current": {
+  "note": "Published by the remote ledger at frame 85. CURRENT mode: SHA-512 over the two hex values decoded to raw bytes; direction names the sibling's side.",
+  "alg": "SHA-512",
+  "leaf_index": 1,
+  "tree_size": 6,
+  "leaf": "0d8212655ce60483a6dc7379ce89df2f404597c7d93d68e87e2e990134d4351cd2c34cb81bfafb7119682893de054decc5674bdf594715478b2e9c4201efa33f",
+  "steps": [
+   {
+    "hash": "0d1d56b57114aef64adfef03165f866bad57256e3c6502737aad44355881e284262662e5480cca9cd6d8524c036f9b613b1e35041d49455d6a3fd4b73d50ee2f",
+    "direction": "left"
+   },
+   {
+    "hash": "9b3836625bd02c803ea30a9594a8f89fcbe518420ee6ed7477d096380bfee8470b140591a59000ac23d1d77762bc8228fe8e9a9ff57c0e35db61a4320c4abdff",
+    "direction": "right"
+   },
+   {
+    "hash": "41cd00230537d9ccbcc31a423bd7b56c4912e64b4b201591ccb17e7fe99d25aa5675bca7e47d2bbf36b0f932b5dfaf578054df197a6186ecb9df4ff4532ea6c5",
+    "direction": "right"
+   }
+  ],
+  "root": "757071302d08c98d2ee90f11191b2ce1d67474ccb847ae52588ca9d8437b2a67fa4767d7d77c6f107d810707190c13c7b75e24dc422fcafd7ce875bd8a6d0f1e",
+  "wrong_hex_as_text_prefix": "8886c455",
+  "wrong_direction_inverted_prefix": "857acadd"
+ },
+ "legacy": {
+  "note": "Recorded at frame 31 of the local ledger's chain.json. LEGACY mode: SHA3-256 over the hex concatenation as UTF-8 text; direction derived from leaf_index.",
+  "alg": "SHA3-256",
+  "leaf_index": 1,
+  "tree_size": 12,
+  "leaf": "2cd91937695b18cd840652b9053b4859a288c1553043ef172647950c3574bfe0",
+  "steps": [
+   "bb2dd02eb901d7a2aeb4e623eda203fe8b4ae8a9279332ac023eb1da9bceed98",
+   "3b39e394a4de18593092a936aa546af4c5f5b505979ec9060ceafa337a071987",
+   "00ad713451468979ae7ffbf4b3a3c0a267f879f8da81245e866d45aeb9523828",
+   "242172fdfddcec2869eaf042c457a3b5e9d7b4a23ccfeac0c2d9ab322d072c42"
+  ],
+  "root": "69481abecd76cff95073c0ba10ce2555d18efe9fdc52fa757d4b5be7642a2bbf",
+  "wrong_decoded_to_bytes_prefix": "dcb45c57"
+ }
+}

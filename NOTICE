@@ -1,0 +1,18 @@
+Ghoststamp receipt verifier
+Copyright 2026 Stellar Quanta Labs, LLC
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+these files except in compliance with the License. You may obtain a copy of the
+License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Portions of ghoststamp-verifier.html are vendored from @noble/hashes and
+@noble/post-quantum, Copyright (c) 2022 and 2024 Paul Miller
+(https://paulmillr.com), used under the MIT License. Those notices are
+reproduced in THIRD_PARTY_LICENSES.md and in the header of the vendored block
+inside the page itself, as the MIT License requires.
+
+Ghoststamp is a registered trademark of Stellar Quanta Labs, LLC, U.S. Reg.
+No. 8,280,925. GhostLedger is a trademark of Stellar Quanta Labs, LLC. This
+license grants no trademark rights, as Section 6 of the Apache License states.
