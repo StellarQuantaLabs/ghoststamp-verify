@@ -198,6 +198,49 @@ check("a receipt's expected signer is the Sidecar Authority",
 check("an unknown key matches no anchor",
       gv.match_anchor("00" * 64) is None)
 
+# --- Windows Sidecar Authority, Deployment 6. Added 2026-10-08.
+# The anchor on its own is a claim with nothing behind it. These checks are what
+# make it a measurement: the pin is well formed, it is in the receipt role, it
+# cannot be shadowed by another pin, it matches the Windows key, and it does NOT
+# match the Linux key. A pin that matched everything would look exactly like a
+# pin that works.
+win = next((a for a in gv.TRUST_ANCHORS if a["id"] == "sidecar-windows"), None)
+lin = next((a for a in gv.TRUST_ANCHORS if a["id"] == "sidecar"), None)
+
+check("the Windows Sidecar Authority is pinned, full 64 bytes, in the receipt role",
+      win is not None
+      and len(str(win["fingerprint"])) == 128
+      and win["expected_for"] == "receipt",
+      None if win else "no anchor with id sidecar-windows")
+
+# match_anchor returns the FIRST pin that is a prefix of the fingerprint. If two
+# anchors shared a pin, or one pin were a prefix of another, an entry's POSITION
+# in the list would silently decide which role a key is read as. At the full 64
+# bytes that cannot happen, which is worth checking rather than assuming: it
+# stops being true the moment anybody shortens a pin.
+pins = [str(a["fingerprint"]).lower() for a in gv.TRUST_ANCHORS]
+shadowed = [(i, j) for i in range(len(pins)) for j in range(len(pins))
+            if i != j and pins[j].startswith(pins[i])]
+check("no pinned fingerprint is a prefix of another, so list order cannot pick a role",
+      not shadowed,
+      ", ".join(f"{gv.TRUST_ANCHORS[i]['label']} shadows {gv.TRUST_ANCHORS[j]['label']}"
+                for i, j in shadowed) or None)
+
+if win and lin:
+    mw = gv.match_anchor(win["fingerprint"])
+    ml = gv.match_anchor(lin["fingerprint"])
+    check("the Windows key matches the Windows anchor, at full length",
+          mw is not None and mw["anchor"]["id"] == "sidecar-windows" and mw["full"],
+          mw["anchor"]["label"] if mw else "matched no anchor at all")
+    check("  the Windows key does not match the Linux Sidecar Authority",
+          not str(win["fingerprint"]).lower().startswith(str(lin["fingerprint"]).lower()))
+    check("  the Linux key still matches the Linux anchor, not the new one",
+          ml is not None and ml["anchor"]["id"] == "sidecar",
+          ml["anchor"]["label"] if ml else "matched no anchor at all")
+else:
+    skip("the Windows key matches its own anchor and no other",
+         "no sidecar-windows anchor is pinned, so there is nothing to test here")
+
 # ------------------------------------------------------------------ receipts
 section("Shipped receipts, end to end")
 pairs = []

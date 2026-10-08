@@ -303,7 +303,7 @@ def normalize_frame(raw):
 # infrastructure separate from the ledger API. A verifier must not accept a key
 # merely because it arrived in the same file as the signature it validates.
 #
-# All three are pinned at the full 64 bytes. The prefix path below is kept as a
+# All four are pinned at the full 64 bytes. The prefix path below is kept as a
 # guard: a pin shorter than 64 bytes is matched as a prefix and labeled as
 # such, and anything under 32 bytes is refused outright rather than silently
 # accepted. That path should never fire, and the self test checks that it does
@@ -344,8 +344,26 @@ TRUST_ANCHORS = [
                 "the self-signed master certificate.",
         "expected_for": "receipt",
     },
+    {
+        "id": "sidecar-windows",
+        "label": "Sidecar Authority, Windows",
+        "algorithm": "ML-DSA-87",
+        "fingerprint": "bcedfe561361a4f3d291d9a6a5184b5ce333f691d822709d09e8147fae68fd22"
+                       "00bb95871777a250e0e50fe76fcaff5592326ffa8ce80f34b9082d496f9e9780",
+        "published": "trust.ghostledger.network",
+        "role": "Signs receipts produced on the Windows platform. Authorized by "
+                "delegation certificate 0605650ac97b9a137b66e44811fbd8895f063e96 "
+                "from the June 2026 issuance ceremony, which is in turn authorized "
+                "by the self-signed master certificate.",
+        "expected_for": "receipt",
+    },
 ]
 
+# The expected signer of a receipt is a ROLE, not a single key, and the role now
+# holds more than one: Deployment 4 on Linux and Deployment 6 on Windows, with
+# macOS pre-implied as Deployment 7. Gate 4 reads "expected_for" off whichever
+# anchor matched, so more than one anchor may carry "receipt". This constant
+# names the Linux anchor and is used only by the self test.
 EXPECTED_RECEIPT_SIGNER = "sidecar"
 
 
