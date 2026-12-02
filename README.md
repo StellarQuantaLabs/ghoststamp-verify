@@ -254,23 +254,26 @@ size from 1 to 33 leaves, in both modes, which is 561 positions each.
 
 ## Trust anchors
 
-Three fingerprints are pinned, as published at `trust.ghostledger.network`, which
+Four fingerprints are pinned, as published at `trust.ghostledger.network`, which
 is static content served from infrastructure separate from the ledger API. A
-verifier must not accept a key merely because it arrived in the same file as the
-signature it validates.
+verifier must not accept a key merely because it arrived in the same digital
+object as the signature it validates.
 
 | Anchor | Role |
 |---|---|
 | Master Authority | Self-signed root. Authorizes the delegation certificates; signs no receipts or frames itself. |
 | Frame Authority | Signs frames on the remote GhostLedger. |
-| Sidecar Authority | Signs receipts. |
+| Sidecar Authority, Linux | Signs receipts produced on Linux. |
+| Sidecar Authority, Windows | Signs receipts produced on Windows. |
 
-Two ledgers, two keys. A receipt is expected to be signed by the Sidecar
-Authority. Role is part of the check: a receipt signed by the Frame Authority is
-a valid signature by a published key in the wrong position of the hierarchy, and
-is reported as undetermined rather than as a pass.
+Two ledgers, two signing roles. A receipt is expected to be signed by a Sidecar
+Authority, on either platform; the two are separate keys holding the same role,
+each authorized by its own delegation certificate, and a key that matches one
+does not match the other. Role is part of the check: a receipt signed by the
+Frame Authority is a valid signature by a published key in the wrong position of
+the hierarchy, and is reported as undetermined rather than as a pass.
 
-All three fingerprints are pinned at their full 64 bytes. A pin shorter than that
+All four fingerprints are pinned at their full 64 bytes. A pin shorter than that
 would be matched as a prefix and labeled with how many bytes were actually
 compared, and anything under 32 bytes is refused outright. That path should never
 fire, and the self test checks that it does not.

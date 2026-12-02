@@ -334,12 +334,12 @@ TRUST_ANCHORS = [
     },
     {
         "id": "sidecar",
-        "label": "Sidecar Authority",
+        "label": "Sidecar Authority, Linux",
         "algorithm": "ML-DSA-87",
         "fingerprint": "7daa6e9d9d6768e26c9c3aa89b6b7be7dbd9654647c2efae9f2382ac083dddc4"
                        "d79a337fb7474695948b7891703e6d39693a623e6946843d02d2371491144369",
         "published": "trust.ghostledger.network",
-        "role": "Signs receipts. Authorized by Certificate B-Sidecar from the "
+        "role": "Signs receipts produced on Linux. Authorized by Certificate B-Sidecar from the "
                 "May 2026 Master Key Ceremony, which is in turn authorized by "
                 "the self-signed master certificate.",
         "expected_for": "receipt",

@@ -326,8 +326,9 @@ footer code{font-family:var(--mono);font-size:.92em;color:var(--pass);overflow-w
   <p>One subtlety the self test also covers: in legacy mode the index halves once per <em>level</em> of the tree, not once per proof step. Those are the same thing only while every level gives the node a sibling. A level with an odd node promotes it unchanged and records no step, but the index still halves.</p>
 
   <h2>Trust anchors</h2>
-  <p>Three fingerprints are pinned, as published at <code>trust.ghostledger.network</code>: Master Authority, Frame Authority and Sidecar Authority. Two ledgers, two signing keys. A receipt is expected to be signed by the Sidecar Authority; a remote ledger frame by the Frame Authority. The Master Authority signs neither. It is the self-signed root that authorizes the two delegation certificates.</p>
-  <p>All three fingerprints are pinned at their full 64 bytes, as published. The page still reports how many bytes it compared rather than asserting a full comparison, and still refuses any pin under 32 bytes, so a short or mistranscribed value can never be mistaken for a whole one.</p>
+  <p>Four fingerprints are pinned, as published at <code>trust.ghostledger.network</code>: Master Authority, Frame Authority, and the Sidecar Authority on Linux and on Windows. Two ledgers, two signing roles. A receipt is expected to be signed by a Sidecar Authority, on either platform; a remote ledger frame by the Frame Authority. The Master Authority signs neither. It is the self-signed root that authorizes the three delegation certificates.</p>
+  <p>The two Sidecar Authorities are separate keys holding the same role, one per platform, each authorized by its own delegation certificate. Either is a correct signer for a receipt, so neither is treated as a role mismatch, and a key that matches one of them does not match the other.</p>
+  <p>All four fingerprints are pinned at their full 64 bytes, as published. The page still reports how many bytes it compared rather than asserting a full comparison, and still refuses any pin under 32 bytes, so a short or mistranscribed value can never be mistaken for a whole one.</p>
   <p>Role is part of the check. A receipt signed by the Frame Authority is a signature by a published key in the wrong position of the hierarchy, and this page reports that as undetermined rather than as a pass.</p>
   <p>Receipts issued before the May 2026 Master Key Ceremony were signed by an operational key that predates this published hierarchy. Their signatures are checked and may well be valid, but there is no published fingerprint to tie them to, so gate 4 is undetermined for them by design.</p>
 
@@ -342,7 +343,7 @@ footer code{font-family:var(--mono);font-size:.92em;color:var(--pass);overflow-w
 <div class="colophon">
   <div class="logo" role="img" aria-label="Ghoststamp"></div>
   <div>
-    <p class="strong">Ghoststamp Standalone Verifier · build 2026-09-23</p>
+    <p class="strong">Ghoststamp Standalone Verifier · build 2026-12-02</p>
     <p>&copy; 2026 Stellar Quanta Labs, LLC. Licensed under the Apache License, Version 2.0.</p>
     <p>Vendored @noble/hashes 2.4.0 and @noble/post-quantum 0.7.1 are MIT licensed. See THIRD_PARTY_LICENSES.md.</p>
     <p>Ghoststamp is a registered trademark of Stellar Quanta Labs, LLC, U.S. Reg. No. 8,280,925. GhostLedger is a trademark of Stellar Quanta Labs, LLC.</p>
@@ -2256,14 +2257,22 @@ async function buildProof(mode, alg, leafHexes, index) {
 /* Fingerprints are SHA-512 over the raw (decoded) subject public key, as
  * published at trust.ghostledger.network, which is static content served from
  * infrastructure separate from the ledger API. A verifier must not accept a key
- * merely because it arrived in the same file as the signature it validates.
+ * merely because it arrived in the same digital object as the signature it
+ * validates.
  *
- * All three anchors carry the full 64-byte fingerprint as published. Two of them
+ * All four anchors carry the full 64-byte fingerprint as published. Two of them
  * were transcribed short in an earlier build of this page (Master at 37 bytes,
  * Sidecar at 32) and were completed on 2026-09-23 against the published trust
  * anchor page. The short values were true prefixes of the full ones, so no
  * verdict this page previously produced was wrong; it was simply comparing less
  * than it could.
+ *
+ * The Windows Sidecar Authority was added on 2026-12-02. It was pinned in
+ * ghoststamp_verify.py on 2026-10-08 and this page lagged it until now, so a
+ * receipt signed on Windows reached gate 4 here as an unpublished key and was
+ * reported undetermined. Undetermined, not passed: the gap cost coverage, never
+ * correctness. The self test below now checks that the two pins cannot shadow
+ * each other, so this page and the Python verifier agree on all four.
  *
  * The prefix machinery is kept anyway. A pin shorter than 64 bytes is matched as
  * a PREFIX and labeled as such, and the page says how many bytes it actually
@@ -2297,23 +2306,53 @@ const TRUST_ANCHORS = [
   },
   {
     id: 'sidecar',
-    label: 'Sidecar Authority',
+    label: 'Sidecar Authority, Linux',
     fingerprint:
       '7daa6e9d9d6768e26c9c3aa89b6b7be7dbd9654647c2efae9f2382ac083dddc4' +
       'd79a337fb7474695948b7891703e6d39693a623e6946843d02d2371491144369',
     algorithm: 'ML-DSA-87',
     published: 'trust.ghostledger.network',
-    role: 'Signs receipts. This operational ML-DSA-87 keypair was extracted from ' +
+    role: 'Signs receipts produced on Linux. This operational ML-DSA-87 keypair was extracted from ' +
       'master_authority_certificate_b_sidecar.der at the May 2026 Master Key Ceremony and is ' +
       'authorized by that certificate, which is in turn authorized by the self-signed master ' +
       'certificate. Certificate B-Sidecar is downloadable from authority.ghostledger.network.',
     expectedFor: 'receipt',
   },
+  {
+    id: 'sidecar-windows',
+    label: 'Sidecar Authority, Windows',
+    fingerprint:
+      'bcedfe561361a4f3d291d9a6a5184b5ce333f691d822709d09e8147fae68fd22' +
+      '00bb95871777a250e0e50fe76fcaff5592326ffa8ce80f34b9082d496f9e9780',
+    algorithm: 'ML-DSA-87',
+    published: 'trust.ghostledger.network',
+    role: 'Signs receipts produced on the Windows platform. Authorized by delegation ' +
+      'certificate 0605650ac97b9a137b66e44811fbd8895f063e96 from the June 2026 issuance ' +
+      'ceremony, which is in turn authorized by the self-signed master certificate.',
+    expectedFor: 'receipt',
+  },
 ];
 
-/** Two ledgers, two keys, per FIG 6A. A receipt is expected to be signed by the
- *  Sidecar Authority; a remote ledger frame by the Frame Authority. */
+/** Two ledgers, two roles, per FIG 6A. A receipt is expected to be signed by a
+ *  Sidecar Authority; a remote ledger frame by the Frame Authority.
+ *
+ *  The receipt role is held by two anchors, Linux and Windows. They sign the same
+ *  kind of thing on different platforms, so either one is a correct signer for a
+ *  receipt and neither is a role mismatch. EXPECTED_RECEIPT_SIGNER still names the
+ *  original, for parity with ghoststamp_verify.py; what actually gates is the
+ *  expectedFor role test, not this id. */
 const EXPECTED_RECEIPT_SIGNER = 'sidecar';
+
+function receiptSigners(anchors = TRUST_ANCHORS) {
+  return anchors.filter((a) => a.expectedFor === 'receipt');
+}
+
+function receiptSignerLabels(anchors = TRUST_ANCHORS) {
+  const ls = receiptSigners(anchors).map((a) => a.label);
+  if (ls.length === 0) return 'no anchor at all';
+  if (ls.length === 1) return `the ${ls[0]}`;
+  return `the ${ls.slice(0, -1).join(', the ')} or the ${ls[ls.length - 1]}`;
+}
 
 function matchAnchor(fingerprint, anchors = TRUST_ANCHORS) {
   for (const a of anchors) {
@@ -2698,10 +2737,10 @@ async function runGates({ objectBytes, receipt, frame = null, anchors = TRUST_AN
         keyInfo = {
           fingerprint, match: m, sigBytes: sig.length, pkBytes: pk.length,
           algorithm: alg, algorithmInferred: !r.sigAlg,
-          expectedSigner: anchors.find((a) => a.id === EXPECTED_RECEIPT_SIGNER) ?? null,
+          expectedSignerLabels: receiptSignerLabels(anchors),
           roleMismatch: m && m.anchor.expectedFor && m.anchor.expectedFor !== 'receipt'
             ? `This receipt was signed by the ${m.anchor.label}, whose role is to sign ${m.anchor.expectedFor}s. ` +
-              'The expected signer for a receipt is the Sidecar Authority.'
+              `The expected signer for a receipt is ${receiptSignerLabels(anchors)}.`
             : null,
         };
 
@@ -3084,8 +3123,8 @@ function trustPanel(keyInfo) {
       'Receipts issued before the May 2026 Master Key Ceremony were signed by an operational key that predates ' +
       'the published hierarchy. For those, this is the expected result rather than a sign of anything wrong: the ' +
       'gate is undetermined because there is nothing published to compare against, not because a comparison failed.'));
-    if (keyInfo.expectedSigner)
-      dd.appendChild(el('div', 'dim', `The expected signer for a receipt is the ${keyInfo.expectedSigner.label}.`));
+    if (keyInfo.expectedSignerLabels)
+      dd.appendChild(el('div', 'dim', `The expected signer for a receipt is ${keyInfo.expectedSignerLabels}.`));
   }
   dl.appendChild(dd);
   s.appendChild(dl);
@@ -3261,6 +3300,44 @@ async function runSelfTest() {
     check('every pinned fingerprint is the full 64 bytes, none truncated',
       short.length === 0,
       short.length ? short.map((a) => `${a.label} is ${a.fingerprint.length / 2} bytes`).join(', ') : undefined);
+
+    /* An anchor on its own is a claim with nothing behind it. matchAnchor returns
+     * the FIRST pin that is a prefix of the fingerprint, so if two pins were equal,
+     * or one were a prefix of another, an entry's POSITION in the array would decide
+     * the answer and a key could be attributed to the wrong authority. These checks
+     * are what stand behind the four pins. They mirror the ones in selftest.py. */
+    const pins = TRUST_ANCHORS.map((a) => String(a.fingerprint).toLowerCase());
+    const shadows = [];
+    for (let i = 0; i < pins.length; i++)
+      for (let j = 0; j < pins.length; j++)
+        if (i !== j && pins[j].startsWith(pins[i]))
+          shadows.push(`${TRUST_ANCHORS[i].label} shadows ${TRUST_ANCHORS[j].label}`);
+    check('no pinned fingerprint is a prefix of another, so position cannot decide a match',
+      shadows.length === 0, shadows.join(', ') || undefined);
+
+    const win = TRUST_ANCHORS.find((a) => a.id === 'sidecar-windows');
+    const lin = TRUST_ANCHORS.find((a) => a.id === 'sidecar');
+    check('both Sidecar Authorities are pinned at full length in the receipt role',
+      !!win && !!lin && win.fingerprint.length === 128 && lin.fingerprint.length === 128 &&
+      win.expectedFor === 'receipt' && lin.expectedFor === 'receipt',
+      !win ? 'no anchor with id sidecar-windows' : !lin ? 'no anchor with id sidecar' : undefined);
+    if (win && lin) {
+      const mw = matchAnchor(win.fingerprint);
+      const ml = matchAnchor(lin.fingerprint);
+      check('  the Windows key matches the Windows anchor, at full length',
+        !!mw && mw.anchor.id === 'sidecar-windows' && mw.full,
+        mw ? mw.anchor.label : 'matched no anchor at all');
+      check('  the Windows key does not match the Linux Sidecar Authority',
+        !!mw && mw.anchor.id !== 'sidecar');
+      check('  the Linux key still matches the Linux anchor, not the new one',
+        !!ml && ml.anchor.id === 'sidecar',
+        ml ? ml.anchor.label : 'matched no anchor at all');
+      check('  a receipt signed by either Sidecar Authority is not a role mismatch',
+        receiptSigners().length === 2 &&
+        receiptSigners().every((a) => a.expectedFor === 'receipt'));
+    }
+    check('an unknown key matches no anchor at all',
+      matchAnchor('00'.repeat(64)) === null);
 
     // Gate 3's rule, on a synthetic frame so the vector publishes nothing.
     // The wrong answers matter as much as the right one: each is a field whose
