@@ -41,7 +41,7 @@ disconnected if you would rather not take its word for making no requests.
 ## Quick start
 
 ```bash
-git clone <this repository>
+git clone https://github.com/StellarQuantaLabs/ghoststamp-verify.git
 cd ghoststamp-verify
 
 python3 selftest.py
